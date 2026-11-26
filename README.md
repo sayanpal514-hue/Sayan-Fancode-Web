@@ -3,9 +3,9 @@
 # ⚽ 🏏 📡 FanCode Live Events Auto-Sync
 | 🌐 Live Website 
 
-[Fancode Web ](https://famcode10.pages.dev/)
+[Fancode Web ](https://sportlink-fancode10.pages.dev/)
 
-[Fancode Web IOS ](https://famcode10.pages.dev/ios)
+[Fancode Web IOS ](https://sportlink-fancode10.pages.dev/ios6)
 ### by **Sayan Pal**
 
 ## 📞 Support
