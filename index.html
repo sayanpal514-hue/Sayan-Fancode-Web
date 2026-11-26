@@ -1,495 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-<title>SPORTLINK - FANCODE</title>
-
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Tailwind -->
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
-<!-- FontAwesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-<link rel="icon" href="fancode.jpg" type="image/png">
-<link rel="apple-touch-icon" href="fancode.jpg">
-<link rel="canonical" href="https://sportlink-fancode10.pages.dev/">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000">
+<meta name="referrer" content="no-referrer">
+<title>SPORTLINK · Live Cricket</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{
-background:#0a0f1c;
-font-family:'Poppins',sans-serif;
-color:#edf2f7;
+:root{
+  --paper:#f6f0df;
+  --paper2:#ffffff;
+  --ink:#0c0c0c;
+  --yellow:#ffd60a;
+  --red:#ff3b30;
+  --blue:#0a84ff;
+  --muted:#6b6252;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{height:100%;-webkit-text-size-adjust:100%;}
+body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+#tgBadge{
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
+  z-index:10001;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 16px 10px 11px;background:var(--yellow);color:var(--ink);
+  font-size:12.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  text-decoration:none;border:3px solid var(--ink);border-radius:12px;
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+#tgBadge:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink);background:#ffe14d;}
+#tgBadge:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);}
+#tgBadge svg{width:18px;height:18px;flex-shrink:0;fill:var(--ink);}
+@media (max-width:400px){#tgBadge{padding:8px 13px 8px 9px;font-size:11px;gap:7px;}#tgBadge svg{width:16px;height:16px;}}
+
+#loader{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+#loader .spinner{width:52px;height:52px;border:4px solid var(--ink);background:var(--yellow);animation:brutalspin 1s steps(4) infinite;}
+@keyframes brutalspin{to{transform:rotate(360deg)}}
+#loader p{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);}
+
+#listing{max-width:1320px;margin:0 auto;padding:24px 20px 60px;}
+#hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;padding-top:8px;flex-wrap:wrap;}
+#hdr .brand{display:flex;align-items:center;gap:12px;}
+#hdr .logo{width:44px;height:44px;background:var(--yellow);border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;font-size:20px;transform:rotate(-4deg);flex-shrink:0;}
+#hdr .title{font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;line-height:1;}
+#hdr .subtitle{font-size:9px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+#searchWrap{position:relative;margin-bottom:20px;}
+#searchWrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none;stroke:var(--ink);opacity:.55;}
+#searchInput{width:100%;padding:14px 16px 14px 46px;background:var(--paper2);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-size:14px;font-weight:600;font-family:inherit;color:var(--ink);outline:none;}
+#searchInput::placeholder{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:1px;font-weight:700;}
+#searchInput:focus{background:var(--yellow);}
+
+#filters{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+#filters::-webkit-scrollbar{display:none;}
+.filter-pill{flex-shrink:0;padding:8px 16px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .1s,box-shadow .1s,background .15s;white-space:nowrap;}
+.filter-pill:hover{background:var(--yellow);}
+.filter-pill:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
+.filter-pill.active{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);}
+
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;}
+@media (max-width:640px){#grid{grid-template-columns:1fr;gap:16px;}}
+
+.card{background:var(--paper2);border:3px solid var(--ink);border-radius:18px;overflow:hidden;cursor:pointer;color:inherit;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s;animation:fadeIn .4s ease both;}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--yellow),8px 8px 0 3px var(--ink);}
+.card:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink);}
+.card.disabled{opacity:.55;cursor:not-allowed;}
+.card.disabled:hover{transform:none;box-shadow:6px 6px 0 var(--ink);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--ink);border-bottom:3px solid var(--ink);}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s;}
+.card:hover .thumb img{transform:scale(1.05);}
+.thumb .placeholder{width:100%;height:100%;background:linear-gradient(135deg,#222,#111);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;letter-spacing:4px;color:var(--yellow);}
+
+.badge-live{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--red);border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#fff;}
+.badge-live::before{content:'';width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s ease-in-out infinite;}
+.badge-upcoming{position:absolute;top:12px;left:12px;padding:4px 10px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);}
+.badge-completed{position:absolute;top:12px;left:12px;padding:4px 10px;background:#94a3b8;border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);}
+.badge-cat{position:absolute;top:12px;right:12px;padding:4px 9px;background:var(--paper);border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink);}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.card-title{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card-event{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-time{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--muted);padding-top:10px;border-top:2px solid var(--ink);margin-top:auto;}
+.card-time svg{stroke:var(--ink);}
+
+.watch-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 0;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;font-family:inherit;transition:transform .1s,box-shadow .1s,background .15s;margin-top:4px;}
+.watch-btn:hover{background:#ffe14d;}
+.watch-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+.watch-btn:disabled{background:var(--paper);color:var(--muted);cursor:not-allowed;box-shadow:2px 2px 0 var(--ink);}
+.watch-btn svg{width:14px;height:14px;flex-shrink:0;}
+
+#emptyState,#errorState{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--paper2);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--yellow);}
+#emptyState p,#errorState p{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink);}
+#errorState p{color:var(--red);}
+
+/* ===== PLAYER ===== */
+#player{position:fixed;inset:0;background:#000;z-index:9997;display:none;user-select:none;-webkit-user-select:none;overflow:hidden;}
+#player.active{display:block;}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;outline:none;}
+
+/* Loading overlay */
+#pOverlay{position:absolute;inset:0;z-index:10;background:#0c0c0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .4s;}
+#pOverlay.gone{opacity:0;pointer-events:none;}
+.pBrand{font-weight:700;font-size:30px;letter-spacing:6px;color:var(--paper);text-transform:uppercase;}
+.pBrand span{color:var(--yellow);}
+.loadbar{width:180px;height:16px;border:3px solid var(--paper);position:relative;overflow:hidden;}
+.loadfill{position:absolute;top:0;left:0;height:100%;width:40%;background:var(--yellow);animation:loadmove 1.1s ease-in-out infinite alternate;}
+@keyframes loadmove{from{left:-40%;}to{left:100%;}}
+.pLoadLabel{font-size:11px;font-weight:600;color:var(--paper);letter-spacing:3px;text-transform:uppercase;opacity:.7;}
+
+/* Buffer spinner */
+#bufspin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;display:none;}
+#bufspin div{width:38px;height:38px;border:3px solid var(--paper);background:var(--yellow);animation:brutalspin 1s steps(4) infinite;}
+
+/* Error overlay */
+#errOv{position:absolute;inset:0;z-index:11;background:#0c0c0c;display:none;align-items:center;justify-content:center;padding:24px;}
+#errOv.show{display:flex;}
+.ec{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--yellow);padding:40px 26px 32px;max-width:380px;width:100%;text-align:center;color:var(--ink);}
+.ec .eiWrap{width:64px;height:64px;border-radius:14px;border:3px solid var(--ink);background:var(--yellow);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.ec .eiWrap svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.ec .etxt{font-size:18px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.ec .emsg{font-size:13px;color:rgba(0,0,0,.55);line-height:1.7;margin-bottom:20px;}
+.ec .ecBtns{display:flex;gap:10px;}
+.ec .ecBack,.ec .ecRetry{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;background:var(--yellow);border:3px solid var(--ink);border-radius:9px;box-shadow:3px 3px 0 var(--ink);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .1s,box-shadow .1s,background .15s;}
+.ec .ecRetry{background:var(--paper2);}
+.ec .ecRetry:hover{background:#ffe14d;}
+.ec .ecBack:hover{background:#ffe14d;}
+.ec .ecBack:active,.ec .ecRetry:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+
+/* Big play button */
+#bigplay{position:absolute;inset:0;z-index:16;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .22s;}
+#bigplay.gone{opacity:0;pointer-events:none;}
+#bigplay.shown{pointer-events:auto;}
+.bpbtn{position:relative;width:96px;height:96px;background:var(--yellow);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s;pointer-events:auto;}
+.bpbtn::after{content:'';position:absolute;inset:-14px;border:2px dashed rgba(255,255,255,.55);border-radius:30px;pointer-events:none;}
+.bpbtn:hover{background:#ffe14d;transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink);}
+.bpbtn:active{transform:translate(8px,8px);box-shadow:0 0 0 var(--ink);}
+.bpbtn svg{width:36px;height:36px;margin-left:5px;fill:var(--ink);}
+
+/* Controls dock */
+#ctrls{position:absolute;bottom:0;left:0;right:0;z-index:20;transition:opacity .28s;padding:0 10px 10px;}
+#ctrls.gone{opacity:0;pointer-events:none;}
+#dock{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:6px 6px 0 var(--yellow);}
+#prog{margin:0 2px 12px;height:22px;display:flex;align-items:center;cursor:pointer;position:relative;}
+.pt{position:relative;height:9px;width:100%;background:var(--ink);overflow:visible;}
+.pbf{position:absolute;left:0;top:0;height:100%;background:rgba(255,255,255,.22);width:0;}
+.ppl{position:absolute;left:0;top:0;height:100%;background:var(--yellow);width:0;}
+.pth{position:absolute;top:50%;left:0;width:16px;height:16px;background:var(--yellow);border:3px solid var(--ink);border-radius:3px;transform:translate(-50%,-50%);pointer-events:none;transition:transform .12s;}
+#prog:hover .pth,#prog.drag .pth{transform:translate(-50%,-50%) scale(1.15);}
+#crow{display:flex;align-items:center;gap:8px;min-width:0;}
+.cb{width:44px;height:44px;border-radius:11px;background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:transform .1s,box-shadow .1s,background .15s;flex-shrink:0;padding:0;outline:none;}
+.cb:hover{background:var(--yellow);}
+.cb:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+.csp{flex:1;min-width:0;}
+#bplay{background:var(--yellow);}
+#bplay:hover{background:#ffe14d;}
+#bvol.is-muted{background:var(--red);color:#fff;}
+.live-pill{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;background:var(--red);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:11px;font-weight:700;letter-spacing:1.2px;color:#fff;cursor:default;flex-shrink:0;white-space:nowrap;text-transform:uppercase;transition:background .2s;}
+.ldot{width:7px;height:7px;background:#fff;border-radius:50%;animation:lblink 1.2s steps(2) infinite;flex:none;}
+@keyframes lblink{0%,100%{opacity:1}50%{opacity:.15}}
+#bq{border-radius:11px!important;width:auto!important;padding:0 13px!important;height:44px!important;gap:6px;}
+#qlbl{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink);}
+.qchev{flex-shrink:0;stroke:var(--ink);}
+
+#qmenu{position:absolute;right:14px;bottom:140px;z-index:30;min-width:180px;max-height:60vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:8px;box-shadow:6px 6px 0 var(--yellow);display:none;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s;color:var(--ink);}
+#qmenu.open{display:block;opacity:1;transform:translateY(0);}
+#qmenu .qi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
+#qmenu .qi:hover{background:var(--yellow);}
+#qmenu .qi.active{background:var(--yellow);}
+#qmenu .qi .qcheck{font-size:13px;opacity:0;font-weight:700;}
+#qmenu .qi.active .qcheck{opacity:1;}
+#qmenu .qhead{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.5);padding:6px 11px 8px;}
+
+/* Social badge in player */
+#socialBadges{position:absolute;top:14px;left:14px;z-index:25;pointer-events:auto;}
+#socialBadges a{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 10px;border-radius:12px;border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap;}
+#socialBadges a:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink);background:#ffe14d;}
+#socialBadges .ico{width:24px;height:24px;border-radius:6px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;}
+#socialBadges .ico svg{width:14px;height:14px;fill:var(--yellow);}
+
+@media (max-width:768px){
+  #socialBadges a{padding:8px 13px 8px 8px;font-size:12px;gap:7px;letter-spacing:1px;}
+  .bpbtn{width:84px;height:84px;border-radius:20px;box-shadow:7px 7px 0 var(--ink);}
+  .bpbtn svg{width:32px;height:32px;}
+  #qmenu{bottom:115px;}
+}
+@media (max-width:480px){
+  #ctrls{padding:0 6px 6px;}
+  #dock{padding:10px 10px calc(11px + env(safe-area-inset-bottom,0px));border-radius:16px;box-shadow:4px 4px 0 var(--yellow);}
+  #prog{margin:0 2px 10px;}
+  #crow{gap:6px;}
+  .cb{width:36px;height:36px;border-radius:9px;box-shadow:2px 2px 0 var(--ink);}
+  #bq{height:36px!important;padding:0 10px!important;gap:4px;}
+  #qlbl{font-size:11px;}
+  .live-pill{padding:5px 9px;font-size:10px;letter-spacing:1px;gap:5px;box-shadow:2px 2px 0 var(--ink);}
+  .ldot{width:6px;height:6px;}
+  #bpip{display:none!important;}
+  #qmenu{bottom:105px;right:10px;min-width:150px;}
+  #socialBadges a{padding:7px 12px 7px 7px;font-size:11px;gap:6px;letter-spacing:.8px;}
+  #socialBadges .ico{width:22px;height:22px;}
+  #socialBadges .ico svg{width:13px;height:13px;}
+}
+@media (max-width:360px){
+  .cb{width:34px;height:34px;border-radius:8px;}
+  #bq{height:34px!important;padding:0 8px!important;}
+  #qlbl{font-size:10px;}
+  .live-pill{padding:4px 7px;font-size:9px;letter-spacing:.7px;}
 }
 
-button{
-font-family:'Poppins',sans-serif;
-}
-
-.match-tile{
-background:#131d2f;
-border-radius:32px;
-border:1px solid #253247;
-overflow:hidden;
-display:flex;
-flex-direction:column;
-box-shadow:0 15px 30px -10px rgba(0,0,0,0.8);
-transition:.25s;
-}
-
-.match-tile:hover{
-background:#17253b;
-border-color:#3b82f6;
-transform:scale(1.02) translateY(-4px);
-box-shadow:0 25px 40px -8px #1e3a8a40;
-}
-
-.img-wrapper{
-overflow:hidden;
-height:210px;
-position:relative;
-}
-
-.match-img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.live-badge{
-background:#b91c1c;
-color:white;
-font-size:12px;
-padding:4px 10px;
-border-radius:20px;
-position:absolute;
-top:12px;
-left:12px;
-animation:liveBlink 1s infinite;
-}
-
-@keyframes liveBlink{
-0%{opacity:1;}
-50%{opacity:0.3;}
-100%{opacity:1;}
-}
-
-.scheduled-badge{
-background:rgba(0,0,0,.6);
-color:white;
-font-size:12px;
-padding:4px 10px;
-border-radius:20px;
-position:absolute;
-top:12px;
-left:12px;
-}
-
-.watch-btn{
-background:#2563eb;
-border-radius:50px;
-padding:12px;
-font-weight:600;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:6px;
-margin-top:12px;
-cursor:pointer;
-}
-
-.watch-btn:hover{
-background:#1d4ed8;
-}
-
-.not-live{
-background:#334155;
-cursor:not-allowed;
-pointer-events:none;
-}
-
-#qualityModal{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.75);
-backdrop-filter:blur(6px);
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:9999;
-}
-
-#qualityModal.hidden{
-display:none;
-}
-
-#qualityModal .modal-content{
-width:90%;
-max-width:360px;
-background:#111827;
-border-radius:18px;
-padding:22px;
-text-align:center;
-box-shadow:0 20px 40px rgba(0,0,0,.7);
-}
-
-#qualityModal h2{
-font-size:20px;
-font-weight:600;
-margin-bottom:18px;
-color:#f9fafb;
-}
-
-#qualityList{
-display:flex;
-flex-direction:column;
-gap:10px;
-}
-
-.quality-item{
-background:#1f2937;
-border-radius:12px;
-padding:14px 16px;
-font-size:16px;
-font-weight:500;
-color:#e5e7eb;
-display:flex;
-align-items:center;
-justify-content:space-between;
-cursor:pointer;
-transition:.2s;
-}
-
-.quality-item::after{
-content:">";
-font-size:12px;
-opacity:.7;
-}
-
-.quality-item:hover{
-background:#2563eb;
-color:white;
-transform:translateY(-1px);
-}
-
-#qualityModal .btn{
-margin-top:16px;
-background:#ef4444;
-color:white;
-border:none;
-border-radius:10px;
-padding:10px;
-font-size:14px;
-font-weight:600;
-cursor:pointer;
-}
-
-#qualityModal .btn:hover{
-background:#dc2626;
-}
-
-*{
--webkit-user-select:none;
--moz-user-select:none;
--ms-user-select:none;
-user-select:none;
-}
-
-*{
--webkit-tap-highlight-color: transparent;
-}
-
-.match-time{
-font-size:13px;
-color:#9ca3af;
-margin-top:6px;
-}
-
-/* ══ SOCIAL PILLS (header) ══ */
-.social-links{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-margin-top:12px;
-flex-wrap:wrap;
-}
-
-.social-link{
-display:inline-flex;
-align-items:center;
-gap:6px;
-padding:7px 14px;
-background:#131d2f;
-border:1px solid #253247;
-border-radius:50px;
-color:#e5e7eb;
-font-size:12px;
-font-weight:600;
-text-decoration:none;
-transition:all .25s;
-white-space:nowrap;
-font-family:'Poppins',sans-serif;
-}
-
-.social-link:hover{
-background:#17253b;
-border-color:#3b82f6;
-color:#fff;
-transform:translateY(-2px);
-box-shadow:0 8px 20px -6px #1e3a8a60;
-}
-
-.social-link:active{
-transform:translateY(0) scale(.96);
-}
-
-.social-link svg{
-width:14px;
-height:14px;
-flex-shrink:0;
-}
-
-.social-link.tg-link svg{
-fill:#29b6f6;
-}
-
-.social-link.wa-link svg{
-fill:#25D366;
-}
-
-@media (max-width:420px){
-.social-link{
-padding:6px 11px;
-font-size:11px;
-gap:5px;
-}
-.social-link svg{
-width:12px;
-height:12px;
-}
-}
-
-/* ════════════════════════════════════════════
-   TELEGRAM POPUP
-════════════════════════════════════════════ */
-#tgOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 999999;
-  padding: 20px;
-  animation: fadeInPopup 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-#tgOverlay.show {
-  display: flex;
-}
-
-#tgCard {
-  width: 100%;
-  max-width: 400px;
-  background: linear-gradient(160deg, #121821, #0a0c0f);
-  border: 1px solid rgba(79, 195, 247, 0.15);
-  border-radius: 24px;
-  padding: 36px 28px 28px;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(79, 195, 247, 0.03);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-#tgCard::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 20%, rgba(79, 195, 247, 0.04), transparent 60%);
-  pointer-events: none;
-}
-
-#tgIcon {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #2AABEE, #229ED9);
-  box-shadow: 0 0 40px rgba(42, 171, 238, 0.2);
-  position: relative;
-  z-index: 1;
-}
-
-#tgIcon svg {
-  width: 36px;
-  height: 36px;
-}
-
-#tgCard h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  font-weight: 700;
-  color: #ffffff;
-  font-family: 'Poppins', system-ui, sans-serif;
-  position: relative;
-  z-index: 1;
-  letter-spacing: -0.01em;
-}
-
-#tgCard p {
-  margin: 0 0 24px;
-  color: #8e9baf;
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  line-height: 1.6;
-  position: relative;
-  z-index: 1;
-}
-
-.tgBtns {
-  display: flex;
-  gap: 12px;
-  position: relative;
-  z-index: 1;
-}
-
-.tgBtn {
-  flex: 1;
-  height: 48px;
-  border-radius: 40px;
-  font-weight: 700;
-  font-size: clamp(0.85rem, 1vw, 1rem);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  border: none;
-  font-family: 'Poppins', sans-serif;
-  letter-spacing: 0.01em;
-}
-
-#joinNow {
-  background: linear-gradient(135deg, #4fc3f7, #2196f3);
-  color: #ffffff;
-  box-shadow: 0 6px 24px rgba(79, 195, 247, 0.25);
-}
-
-#joinNow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(79, 195, 247, 0.35);
-}
-
-#joinedBtn {
-  background: rgba(255, 255, 255, 0.05);
-  color: #8e9baf;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#joinedBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-@keyframes fadeInPopup {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@media (max-width: 480px) {
-  #tgCard {
-    padding: 24px 18px 20px;
-    border-radius: 20px;
-  }
-  #tgIcon {
-    width: 60px;
-    height: 60px;
-  }
-  #tgIcon svg {
-    width: 30px;
-    height: 30px;
-  }
-  #tgCard h2 {
-    font-size: 1.2rem;
-  }
-  #tgCard p {
-    font-size: 0.85rem;
-    margin-bottom: 18px;
-  }
-  .tgBtn {
-    height: 42px;
-    font-size: 0.8rem;
-  }
-}
+/* Telegram popup */
+#tgOverlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:999999;padding:20px;animation:fadeInPopup .25s ease;}
+#tgOverlay.show{display:flex;}
+#tgCard{width:100%;max-width:380px;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:34px 24px 26px;box-shadow:8px 8px 0 var(--yellow);text-align:center;color:var(--ink);}
+#tgIcon{width:78px;height:78px;margin:0 auto 16px;border-radius:20px;border:4px solid var(--ink);background:var(--yellow);display:flex;align-items:center;justify-content:center;}
+#tgIcon svg{width:40px;height:40px;fill:var(--ink);}
+#tgCard h2{margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+#tgCard p{margin:0 0 22px;color:rgba(0,0,0,.6);font-size:13px;line-height:1.6;font-weight:500;}
+.tgBtns{display:flex;gap:10px;}
+.tgBtn{flex:1;height:46px;border-radius:11px;border:3px solid var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s;}
+#joinedBtn{background:var(--paper2);color:var(--ink);box-shadow:3px 3px 0 var(--ink);}
+#joinedBtn:hover{background:#eae3cc;}
+#joinedBtn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+#joinNow{background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink);}
+#joinNow:hover{background:#ffe14d;}
+#joinNow:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
+@keyframes fadeInPopup{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
 </style>
 </head>
+<body>
 
-<body class="p-5 max-w-7xl mx-auto">
+<a id="tgBadge" href="https://t.me/sportlink10" target="_blank" rel="noopener noreferrer" title="Sportlink on Telegram">
+  <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+  <span>Sportlink</span>
+</a>
 
-<!-- HEADER -->
-<div class="text-center mt-4 mb-8">
-  <div class="inline-flex items-center justify-center gap-3 bg-[#131d2f] py-3 px-7 rounded-full border border-blue-900/50">
-    <span class="text-3xl font-black tracking-tight text-white">Sportlink</span>
+<div id="loader">
+  <div class="spinner"></div>
+  <p id="loaderMsg">Loading…</p>
+</div>
+
+<div id="listing" style="display:none;">
+  <div id="hdr">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <div class="title">Sportlink</div>
+        <div class="subtitle">Fancode · Live Cricket</div>
+      </div>
+    </div>
   </div>
-  <p class="text-gray-500 text-sm mt-3 tracking-wide">FANCODE LIVE WEB</p>
+  <div id="searchWrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="text" id="searchInput" placeholder="Search team or event...">
+  </div>
+  <div id="filters"></div>
+  <div id="grid"></div>
+</div>
 
-  <!-- ══ SOCIAL PILLS ══ -->
-  <div class="social-links">
-    <a href="https://t.me/sportlink10" target="_blank" rel="noopener" class="social-link tg-link" title="@Sportlink">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-      </svg>
+<div id="player">
+  <video id="vid" autoplay muted playsinline webkit-playsinline preload="metadata" referrerpolicy="no-referrer"></video>
+  <div id="pOverlay">
+    <div class="pBrand">SPORT<span>LINK</span></div>
+    <div class="loadbar"><div class="loadfill"></div></div>
+    <div class="pLoadLabel">Tuning In…</div>
+  </div>
+  <div id="bufspin"><div></div></div>
+  <div id="errOv">
+    <div class="ec">
+      <div class="eiWrap"><svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div>
+      <div class="etxt" id="etitle">Stream Unavailable</div>
+      <div class="emsg" id="emsg"></div>
+      <div class="ecBtns">
+        <button class="ecRetry" id="ecRetry">↻ Retry</button>
+        <button class="ecBack" id="ecBack">← Back</button>
+      </div>
+    </div>
+  </div>
+  <div id="bigplay">
+    <div class="bpbtn" id="bpbtn">
+      <svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11-6.86a1 1 0 0 0 0-1.72L9.5 4.27A1 1 0 0 0 8 5.14z"/></svg>
+    </div>
+  </div>
+  <div id="socialBadges">
+    <a href="https://t.me/sportlink10" target="_blank" rel="noopener noreferrer">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
       <span>Sportlink</span>
     </a>
-
-    <a href="https://www.whatsapp.com/channel/0029VbC2oQsC6ZvmwpR3v73v" target="_blank" rel="noopener" class="social-link wa-link" title="WhatsApp">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-      </svg>
-      <span>Sportlink</span>
-    </a>
+  </div>
+  <div id="ctrls">
+    <div id="dock">
+      <div id="prog">
+        <div class="pt">
+          <div class="pbf" id="pbuf"></div>
+          <div class="ppl" id="ppl"></div>
+          <div class="pth" id="pth"></div>
+        </div>
+      </div>
+      <div id="crow">
+        <button class="cb" id="bplay" title="Play / Pause">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" id="pico"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+        <button class="cb" id="bvol" title="Mute / Unmute">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" id="vico"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+        <div class="live-pill" id="livepill"><span class="ldot"></span><span id="lpitext">LIVE</span></div>
+        <div class="csp"></div>
+        <button class="cb" id="bq" title="Quality" style="display:none">
+          <span id="qlbl">AUTO</span>
+          <svg class="qchev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="2,3 5,7 8,3"/></svg>
+        </button>
+        <button class="cb" id="bfill" title="Fill / Fit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="fillico"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+        <button class="cb" id="bpip" title="Picture in Picture">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12.5" y="11.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="cb" id="bfs" title="Fullscreen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="fsico"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="qmenu" role="menu" aria-label="Quality">
+    <div class="qhead">Quality</div>
+    <div id="qlist"></div>
   </div>
 </div>
 
-<!-- MATCH GRID -->
-<div id="matches-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-6"></div>
-
-<!-- QUALITY SELECTION MODAL -->
-<div id="qualityModal" class="hidden">
-  <div class="modal-content">
-    <h2>Select Quality</h2>
-    <div id="qualityList"></div>
-    <button onclick="closeQuality()" class="btn">Close</button>
-  </div>
-</div>
-
-<!-- ====== TELEGRAM POPUP ====== -->
 <div id="tgOverlay">
   <div id="tgCard">
     <div id="tgIcon">
-      <svg viewBox="0 0 24 24" fill="white" width="36" height="36">
-        <path d="M23.05 2.1L19.6 21.3c-.26 1.15-.94 1.43-1.9.9l-5.26-3.88-2.54 2.45c-.28.28-.52.52-1.06.52l.38-5.4L19.9 5.8c.46-.4-.1-.63-.72-.23L7.5 13.03l-5.24-1.64c-1.14-.36-1.16-1.14.24-1.68L21.6.9c.95-.36 1.78.23 1.45 1.2z"/>
-      </svg>
+      <svg viewBox="0 0 24 24"><path d="M23.05 2.1L19.6 21.3c-.26 1.15-.94 1.43-1.9.9l-5.26-3.88-2.54 2.45c-.28.28-.52.52-1.06.52l.38-5.4L19.9 5.8c.46-.4-.1-.63-.72-.23L7.5 13.03l-5.24-1.64c-1.14-.36-1.16-1.14.24-1.68L21.6.9c.95-.36 1.78.23 1.45 1.2z"/></svg>
     </div>
-    <h2>Join Telegram Channel</h2>
+    <h2>Join Sportlink</h2>
     <p>Get match links &amp; live updates delivered straight to your phone.</p>
     <div class="tgBtns">
       <button class="tgBtn" id="joinedBtn">Already Joined</button>
@@ -498,148 +348,740 @@ height:12px;
   </div>
 </div>
 
+<!-- HLS.js loaded first; Shaka as supplemental for DRM -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/shaka-player@4.16.2/dist/shaka-player.ui.min.js"></script>
+
 <script>
-const DATA_URL = 'https://raw.githubusercontent.com/sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST/refs/heads/main/fancode.json';
-const PLAYER_URL = 'fc-play.html?data=';
-const container = document.getElementById("matches-container");
+(function(){
+'use strict';
 
-let allMatches = [];
+/* ─── Config ─── */
+var LIVE_JSON_URL     = 'https://sportlink-fancode10.pages.dev/fan.json';
+var UPCOMING_JSON_URL = 'https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json';
+var PROXIES = [
+  'https://stream-through-spark.lovable.app/api/proxy?u=',
+  'https://asp1.lovable.app/api/proxy?u='
+];
+var LANG_MAP  = {eng:'ENGLISH',hin:'HINDI',tam:'TAMIL',tel:'TELUGU',ben:'BENGALI',mar:'MARATHI'};
+var LANG_CODE_MAP = {ENGLISH:'eng',HINDI:'hin',TAMIL:'tam',TELUGU:'tel',BENGALI:'ben',BANGLADESH:'ben',BANGLA:'ben',MARATHI:'mar'};
+var Q_ORDER = ['1080p','720p','540p','480p','360p','240p'];
 
-fetch(DATA_URL)
-  .then(res => res.json())
-  .then(data => {
-    allMatches = data.matches || [];
-    container.innerHTML = "";
+/* ─── URL params ─── */
+var params   = new URLSearchParams(location.search);
+var idp      = params.get('id') || '';
+var si       = parseInt(params.get('s') || '0', 10);
 
-    const matches = allMatches.sort((a, b) => {
-      const aLive = (a.status || "").toUpperCase() === "LIVE";
-      const bLive = (b.status || "").toUpperCase() === "LIVE";
-      return bLive - aLive;
-    });
+var parts    = idp.split('_').filter(Boolean);
+var pxMode   = parts.length > 1 && parts[parts.length-1].toLowerCase() === 'px';
+if (pxMode) parts.pop();
+var matchId  = parts[0] || '';
+var langCode = parts[1] || 'eng';
+var inPlayerMode = !!matchId;
 
-    matches.forEach((m, index) => {
-      const isLive = (m.status || "").toUpperCase() === "LIVE";
-      const img = m.image || "https://www.fancode.com/skillup-uploads/cms-media/Cricket_Fallback_Old_match-card.jpg";
-      const card = document.createElement("div");
-      card.className = "match-tile";
-      card.innerHTML = `
-        <div class="img-wrapper">
-          <img src="${img}" class="match-img">
-          ${isLive
-            ? '<span class="live-badge"><i class="fas fa-circle"></i> LIVE</span>'
-            : '<span class="scheduled-badge"><i class="far fa-calendar"></i> SCHEDULED</span>'}
-        </div>
-        <div class="p-5 flex flex-col flex-1">
-          <h3 class="text-xl font-bold">${m.title || 'Match'}</h3>
-          <div class="text-sm text-gray-400 mt-2">${m.tournament || ''}</div>
-          <div class="match-time">${formatDate(m.startTime)}</div>
-          ${isLive
-            ? `<div onclick="openQuality(${index})" class="watch-btn"><i class="fas fa-play"></i> WATCH NOW</div>`
-            : `<div class="watch-btn not-live"><i class="far fa-clock"></i> NOT LIVE</div>`}
-        </div>
-      `;
-      container.appendChild(card);
-    });
-  })
-  .catch(() => {
-    container.innerHTML = "<p class='text-center col-span-full'>Failed to load matches</p>";
+/* ─── DOM refs ─── */
+var loader   = document.getElementById('loader');
+var listing  = document.getElementById('listing');
+var playerEl = document.getElementById('player');
+var vid      = document.getElementById('vid');
+var pOverlay = document.getElementById('pOverlay');
+var bufspin  = document.getElementById('bufspin');
+var errOv    = document.getElementById('errOv');
+var ctrls    = document.getElementById('ctrls');
+var prog     = document.getElementById('prog');
+var pbuf     = document.getElementById('pbuf');
+var ppl      = document.getElementById('ppl');
+var pth      = document.getElementById('pth');
+var bplay    = document.getElementById('bplay');
+var pico     = document.getElementById('pico');
+var bvol     = document.getElementById('bvol');
+var vico     = document.getElementById('vico');
+var livepill = document.getElementById('livepill');
+var lpitext  = document.getElementById('lpitext');
+var bq       = document.getElementById('bq');
+var qlbl     = document.getElementById('qlbl');
+var bfill    = document.getElementById('bfill');
+var fillico  = document.getElementById('fillico');
+var bpip     = document.getElementById('bpip');
+var bfs      = document.getElementById('bfs');
+var fsico    = document.getElementById('fsico');
+var bigplay  = document.getElementById('bigplay');
+var bpbtn    = document.getElementById('bpbtn');
+var qmenu    = document.getElementById('qmenu');
+var qlist    = document.getElementById('qlist');
+
+/* ─── Playback state ─── */
+var hlsInst          = null;
+var shakaPlayer      = null;
+var currentProxyIdx  = 0;
+var streamGen        = 0;          // incremented on every new load; guards stale callbacks
+var hasError         = false;
+var isLive           = true;
+var isDragging       = false;
+var isMuted          = true;
+var userUnmuted      = false;
+var fillModeIdx      = 0;
+var hideTimer        = null;
+var overlayHideTimer = null;
+var playerActivated  = false;
+
+var qStreams         = {};         // { '720p': url, … }
+var currentQ         = '';
+var availQualities   = [];         // [{ res:'720p', url:'…', fallbackUrl:'…' }]
+var lastLoadArgs     = null;       // for retry
+
+/* quality switching guard */
+var switchingQ = false;
+
+/* ─── Helpers ─── */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function getInitials(name){var w=String(name||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return'?';return w.length===1?w[0].substring(0,2).toUpperCase():(w[0][0]+w[1][0]).toUpperCase();}
+function hideLoader(){loader.style.display='none';}
+function fetchJSON(url){
+  return new Promise(function(res,rej){
+    var x=new XMLHttpRequest();
+    var sep=url.indexOf('?')===-1?'?':'&';
+    x.open('GET',url+sep+'_='+Date.now(),true);
+    x.timeout=15000;
+    x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText));}catch(e){rej(new Error('JSON parse error'));}}else rej(new Error('HTTP '+x.status));};
+    x.onerror=function(){rej(new Error('Network error'));};
+    x.ontimeout=function(){rej(new Error('Timeout'));};
+    x.send();
   });
-
-function formatDate(time) {
-  if (!time) return "";
-  // Try to parse "07:00:00 AM 10-09-2026" format
-  const parts = time.match(/(\d{2}):(\d{2}):(\d{2})\s*(AM|PM)\s*(\d{2})-(\d{2})-(\d{4})/i);
-  if (parts) {
-    let [, hh, mm, ss, ampm, dd, mo, yyyy] = parts;
-    hh = parseInt(hh, 10);
-    if (ampm.toUpperCase() === 'PM' && hh < 12) hh += 12;
-    if (ampm.toUpperCase() === 'AM' && hh === 12) hh = 0;
-    const d = new Date(yyyy, parseInt(mo, 10) - 1, parseInt(dd, 10), hh, parseInt(mm, 10), parseInt(ss, 10));
-    return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  }
-  const d = new Date(time);
-  if (isNaN(d)) return time;
-  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
-function openQuality(index) {
-  const match = allMatches[index];
-  // Use auto_streams: { ENGLISH: { streams: { "1080p": url, ... } } }
-  const streams = match.auto_streams && match.auto_streams.ENGLISH && match.auto_streams.ENGLISH.streams;
-  if (!streams || Object.keys(streams).length === 0) {
-    alert("Stream not available");
+function cleanUrl(u){return String(u||'').trim().split('|')[0].trim().replace(/[,\s]+$/g,'');}
+function isValidUrl(u){var s=cleanUrl(u);return !!(s&&/^https?:\/\//i.test(s)&&!/unavailable|null|undefined/i.test(s));}
+function isDirectCors(u){return /in-mc-vod\.fancode\.com|dai-fancode\.pages\.dev/i.test(String(u||''));}
+
+function unwrapProxy(u){
+  var cur=cleanUrl(u),guard=0;
+  while(guard++<4&&cur){
+    var m=cur.match(/https?:\/\/[^/]+(?:\/api)?(?:\/public)?\/(?:proxy|px)(?:\/[^?]*)?\?(?:u|url)=(.+)$/i);
+    if(!m)break;
+    try{cur=cleanUrl(decodeURIComponent(m[1]));}catch(_){cur=cleanUrl(m[1]);}
+  }
+  return cur;
+}
+
+function toProxy(u,idx){
+  if(!u)return'';
+  var clean=unwrapProxy(u);
+  var px=PROXIES[typeof idx==='number'?idx:currentProxyIdx]||PROXIES[0];
+  return px+encodeURIComponent(clean);
+}
+
+function isUrlFresh(url){
+  var m=String(url||'').match(/Expires=(\d+)/i);
+  if(!m)return true;
+  var exp=parseInt(m[1],10);
+  return !exp||(exp*1000>Date.now()+60000);
+}
+
+/* ─── Overlay / error helpers ─── */
+function showPLoad(){
+  clearTimeout(overlayHideTimer);
+  hasError=false;
+  pOverlay.classList.remove('gone');
+  pOverlay.style.opacity='1';
+  errOv.classList.remove('show');
+  bufspin.style.display='none';
+}
+function hidePLoad(){
+  if(hasError)return;
+  pOverlay.style.opacity='0';
+  clearTimeout(overlayHideTimer);
+  overlayHideTimer=setTimeout(function(){pOverlay.classList.add('gone');},360);
+}
+function showPlayerErr(title,msg){
+  hasError=true;
+  bigplay.classList.add('gone');
+  bigplay.classList.remove('shown');
+  pOverlay.style.opacity='0';
+  clearTimeout(overlayHideTimer);
+  setTimeout(function(){pOverlay.classList.add('gone');},360);
+  document.getElementById('etitle').textContent=title||'Stream Unavailable';
+  document.getElementById('emsg').textContent=msg||'';
+  errOv.classList.add('show');
+  bufspin.style.display='none';
+}
+
+/* ─── Video events ─── */
+vid.addEventListener('waiting',function(){if(!hasError)bufspin.style.display='block';});
+vid.addEventListener('playing',function(){bufspin.style.display='none';hidePLoad();});
+vid.addEventListener('canplay',function(){bufspin.style.display='none';});
+
+function syncBig(){
+  if(vid.paused&&!hasError){bigplay.classList.add('shown');bigplay.classList.remove('gone');}
+  else{bigplay.classList.remove('shown');bigplay.classList.add('gone');}
+}
+vid.addEventListener('play',syncBig);
+vid.addEventListener('pause',syncBig);
+syncBig();
+
+/* ─── Auto-resume (keeps live stream playing) ─── */
+var resumeTimer=null;
+function scheduleResume(){
+  clearTimeout(resumeTimer);
+  resumeTimer=setTimeout(function(){
+    if(!hasError&&vid.paused&&!vid.ended){try{vid.play();}catch(e){}}
+  },800);
+}
+vid.addEventListener('pause',function(){if(!vid.ended&&!hasError)scheduleResume();});
+setInterval(function(){if(!hasError&&vid.paused&&!vid.ended){try{vid.play();}catch(e){}}},4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&vid.paused&&!vid.ended&&!hasError){try{vid.play();}catch(e){}}});
+
+/* ─── Play/pause toggle ─── */
+bpbtn.addEventListener('click',function(e){e.stopPropagation();playerActivated=true;try{vid.play();}catch(e){}});
+playerEl.addEventListener('click',function(e){
+  if(e.target.closest('#dock')||e.target.closest('.bpbtn')||e.target.closest('#qmenu')||e.target.closest('#socialBadges')||e.target.closest('#errOv'))return;
+  if(!playerActivated){playerActivated=true;showCtrls();return;}
+  if(e.target===vid||e.target===playerEl){
+    if(ctrls.classList.contains('gone')){showCtrls();return;}
+    togglePlay();
+  }
+});
+function togglePlay(){if(vid.paused){try{vid.play();}catch(e){}}else{vid.pause();}}
+bplay.addEventListener('click',function(e){e.stopPropagation();togglePlay();});
+function syncPlayIcon(){pico.innerHTML=vid.paused?'<path d="M8 5.14v13.72a1 1 0 0 0 1.5.87l11-6.86a1 1 0 0 0 0-1.72L9.5 4.27A1 1 0 0 0 8 5.14z" fill="currentColor"/>':'<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>';}
+vid.addEventListener('play',function(){syncPlayIcon();showCtrls();});
+vid.addEventListener('pause',function(){syncPlayIcon();showCtrls();});
+
+function showCtrls(){
+  ctrls.classList.remove('gone');
+  clearTimeout(hideTimer);
+  if(!vid.paused){hideTimer=setTimeout(function(){ctrls.classList.add('gone');},3200);}
+}
+playerEl.addEventListener('mousemove',showCtrls);
+playerEl.addEventListener('touchstart',showCtrls,{passive:true});
+
+/* ─── Volume ─── */
+bvol.addEventListener('click',function(e){
+  e.stopPropagation();
+  vid.muted=!vid.muted;
+  if(!vid.muted)userUnmuted=true;
+  syncVol();
+});
+vid.addEventListener('volumechange',function(){if(!vid.muted&&vid.volume>0)userUnmuted=true;});
+function syncVol(){
+  isMuted=vid.muted;
+  bvol.classList.toggle('is-muted',isMuted);
+  vico.innerHTML=isMuted
+    ?'<path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><line x1="16.5" y1="9.5" x2="22.5" y2="15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="22.5" y1="9.5" x2="16.5" y2="15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+    :'<path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>';
+}
+/* unmute on first user touch */
+document.addEventListener('click',function u(){vid.muted=false;userUnmuted=true;syncVol();document.removeEventListener('click',u);},{once:true});
+document.addEventListener('touchstart',function u(){vid.muted=false;userUnmuted=true;syncVol();document.removeEventListener('touchstart',u);},{once:true});
+
+/* ─── Live pill ─── */
+livepill.addEventListener('click',function(){
+  if(!isLive||!vid.seekable||!vid.seekable.length)return;
+  vid.currentTime=vid.seekable.end(vid.seekable.length-1);
+  try{vid.play();}catch(e){}
+});
+setInterval(function(){
+  if(!isLive){livepill.style.display='none';return;}
+  if(!vid.seekable||!vid.seekable.length)return;
+  var edge=vid.seekable.end(vid.seekable.length-1);
+  var behind=edge-vid.currentTime>12;
+  livepill.style.cursor=behind?'pointer':'default';
+  lpitext.textContent=behind?'GO LIVE':'LIVE';
+  livepill.style.background=behind?'#ffb020':'#ff3b30';
+},2000);
+vid.addEventListener('loadedmetadata',function(){isLive=!isFinite(vid.duration)||vid.duration>86400;if(!isLive)livepill.style.display='none';});
+
+/* ─── Progress bar ─── */
+vid.addEventListener('timeupdate',function(){
+  if(isDragging)return;
+  var p=(vid.duration&&isFinite(vid.duration))?vid.currentTime/vid.duration*100:99.5;
+  setP(p);
+});
+vid.addEventListener('progress',function(){
+  if(!vid.buffered.length||!isFinite(vid.duration))return;
+  pbuf.style.width=(vid.buffered.end(vid.buffered.length-1)/vid.duration*100)+'%';
+});
+function setP(p){p=Math.max(0,Math.min(100,p));ppl.style.width=p+'%';pth.style.left=p+'%';}
+function spct(e){var r=prog.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;return Math.max(0,Math.min(1,x/r.width));}
+function applySeek(f){if(!isFinite(vid.duration))return;vid.currentTime=f*vid.duration;setP(f*100);}
+prog.addEventListener('mousedown',function(e){isDragging=true;prog.classList.add('drag');applySeek(spct(e));});
+prog.addEventListener('touchstart',function(e){isDragging=true;prog.classList.add('drag');applySeek(spct(e));},{passive:true});
+document.addEventListener('mousemove',function(e){if(isDragging)applySeek(spct(e));});
+document.addEventListener('touchmove',function(e){if(isDragging){e.preventDefault();applySeek(spct(e));}},{passive:false});
+document.addEventListener('mouseup',function(){if(isDragging){isDragging=false;prog.classList.remove('drag');}});
+document.addEventListener('touchend',function(){if(isDragging){isDragging=false;prog.classList.remove('drag');}});
+
+/* ─── Fill modes ─── */
+var FILL_MODES=[
+  {fit:'contain',scale:1,title:'Fit',icon:'<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="7" y="8" width="10" height="8" rx="1" fill="currentColor" opacity=".45"/>'},
+  {fit:'cover',scale:1,title:'Fill',icon:'<rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2.2"/><path d="M2 4l20 16M22 4L2 20" stroke="currentColor" stroke-width="1" opacity=".35"/>'},
+  {fit:'contain',scale:1.4,title:'Zoom',icon:'<circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16" y1="16" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="10.5" y1="7.5" x2="10.5" y2="13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="7.5" y1="10.5" x2="13.5" y2="10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'}
+];
+function applyFillMode(idx){var m=FILL_MODES[idx];vid.style.objectFit=m.fit;vid.style.transform=m.scale!==1?'scale('+m.scale+')':'none';fillico.innerHTML=m.icon;bfill.title=m.title;}
+applyFillMode(0);
+bfill.addEventListener('click',function(e){e.stopPropagation();fillModeIdx=(fillModeIdx+1)%FILL_MODES.length;applyFillMode(fillModeIdx);});
+
+/* ─── PiP ─── */
+if(!document.pictureInPictureEnabled)bpip.style.display='none';
+bpip.addEventListener('click',function(e){e.stopPropagation();if(document.pictureInPictureElement)document.exitPictureInPicture().catch(function(){});else vid.requestPictureInPicture().catch(function(){});});
+
+/* ─── Fullscreen ─── */
+bfs.addEventListener('click',function(e){
+  e.stopPropagation();
+  var inFs=!!(document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement);
+  if(!inFs){
+    var req=playerEl.requestFullscreen||playerEl.webkitRequestFullscreen||playerEl.mozRequestFullScreen;
+    if(req){var r;try{r=req.call(playerEl);}catch(err){r=null;}if(r&&typeof r.then==='function')r.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}).catch(function(){if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();});else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}
+    else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();
+  }else{
+    var ex=document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen;
+    if(ex){var er;try{er=ex.call(document);}catch(err){er=null;}if(er&&typeof er.catch==='function')er.catch(function(){});}
+    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+  }
+});
+function syncFs(){var inFs=!!(document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement);fsico.innerHTML=inFs?'<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>':'<path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/>';}
+['fullscreenchange','webkitfullscreenchange','mozfullscreenchange'].forEach(function(e){document.addEventListener(e,syncFs);});
+
+/* ─── Quality menu ─── */
+function renderQMenu(){
+  qlist.innerHTML='';
+  /* Auto row */
+  var autoRow=document.createElement('div');
+  autoRow.className='qi'+((!currentQ||currentQ==='auto')?' active':'');
+  autoRow.innerHTML='<span>Auto</span><span class="qcheck">✓</span>';
+  autoRow.addEventListener('click',function(ev){ev.stopPropagation();closeQMenu();if(hlsInst){hlsInst.currentLevel=-1;currentQ='auto';qlbl.textContent='AUTO';}});
+  qlist.appendChild(autoRow);
+
+  Q_ORDER.filter(function(q){return qStreams[q];}).forEach(function(q){
+    var row=document.createElement('div');
+    row.className='qi'+(q===currentQ?' active':'');
+    row.innerHTML='<span>'+q+'</span><span class="qcheck">✓</span>';
+    row.addEventListener('click',function(ev){
+      ev.stopPropagation();closeQMenu();
+      if(q!==currentQ||currentQ==='auto')switchQuality(q);
+    });
+    qlist.appendChild(row);
+  });
+}
+function openQMenu(){renderQMenu();qmenu.classList.add('open');}
+function closeQMenu(){qmenu.classList.remove('open');}
+bq.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();qmenu.classList.contains('open')?closeQMenu():openQMenu();});
+document.addEventListener('click',function(e){if(!qmenu.classList.contains('open'))return;if(qmenu.contains(e.target)||bq.contains(e.target))return;closeQMenu();});
+
+/* quality switch: prefer HLS level switch (seamless), else full reload */
+function switchQuality(q){
+  if(!qStreams[q]||switchingQ)return;
+  currentQ=q; qlbl.textContent=q;
+
+  /* if HLS.js is running and we have levels, use level switch (seamless, no rebuffer) */
+  if(hlsInst&&hlsInst.levels&&hlsInst.levels.length>1){
+    var targetH=parseInt(q);
+    var idx=hlsInst.levels.findIndex(function(l){return l.height===targetH;});
+    if(idx!==-1){hlsInst.currentLevel=idx;renderQMenu();return;}
+  }
+  /* fallback: full reload of that quality's URL */
+  showPLoad();
+  loadStream(qStreams[q],[],null);
+}
+
+/* ─── Core stream engine ─── */
+function destroyPlayers(){
+  if(hlsInst){try{hlsInst.destroy();}catch(e){}hlsInst=null;}
+  if(shakaPlayer){try{shakaPlayer.destroy();}catch(e){}shakaPlayer=null;}
+  try{vid.pause();vid.removeAttribute('src');vid.src='';vid.load();}catch(e){}
+}
+
+function finalizePlayback(){
+  hasError=false;
+  errOv.classList.remove('show');
+  hidePLoad();
+  if(userUnmuted){try{vid.muted=false;}catch(e){}syncVol();}
+  syncPlayIcon();
+  showCtrls();
+  try{vid.play();}catch(e){}
+}
+
+/*
+ * loadStream — the main entry point.
+ * url        : primary URL (may be direct or proxied)
+ * fallbacks  : array of additional URLs to try
+ * pxUrl      : optional dedicated px URL
+ *
+ * Strategy (matches player.html):
+ *   1. Try HLS.js with direct URL first if isDirectCors, else with proxy
+ *   2. On network fatal → try next proxy, then fallback URLs
+ *   3. On media fatal  → recoverMediaError
+ *   4. For DRM (.mpd)  → Shaka with ClearKey
+ *   5. Stale VOD playlist extension (keeps segment sequence going)
+ */
+function loadStream(url, fallbackUrls, pxUrl){
+  var myGen=++streamGen;
+  hasError=false;
+  switchingQ=false;
+  lastLoadArgs=[url,fallbackUrls,pxUrl];
+
+  destroyPlayers();
+  showPLoad();
+
+  var rawUrl=cleanUrl(url);
+  if(!rawUrl){showPlayerErr('No Stream','Stream URL is empty.');return;}
+
+  /* DRM / DASH */
+  if(rawUrl.indexOf('.mpd')!==-1){
+    loadShaka(rawUrl,myGen);
     return;
   }
 
-  const list = document.getElementById("qualityList");
-  list.innerHTML = "";
+  var candidates=[rawUrl];
+  if(pxUrl&&isValidUrl(pxUrl)&&cleanUrl(pxUrl)!==rawUrl)candidates.push(cleanUrl(pxUrl));
+  (fallbackUrls||[]).forEach(function(u){var c=cleanUrl(u);if(c&&c!==rawUrl)candidates.push(c);});
 
-  // Sort qualities high to low
-  const order = ['1080p','720p','540p','480p','360p','240p'];
-  const sortedKeys = Object.keys(streams).sort((a, b) => order.indexOf(b) - order.indexOf(a));
+  /* dedupe */
+  var seen={};
+  candidates=candidates.filter(function(c){if(!c||seen[c])return false;seen[c]=true;return true;});
 
-  sortedKeys.forEach(q => {
-    const btn = document.createElement("div");
-    btn.className = "quality-item";
-    btn.innerText = q;
-    btn.onclick = function () {
-      const encoded = btoa(streams[q]);
-      window.location.href = PLAYER_URL + encodeURIComponent(encoded);
-    };
-    list.appendChild(btn);
-  });
-
-  document.getElementById("qualityModal").classList.remove("hidden");
+  loadHls(candidates,0,0,myGen);
 }
 
-function closeQuality() {
-  document.getElementById("qualityModal").classList.add("hidden");
-}
-</script>
+/* ── HLS.js loader with proxy rotation + stale playlist extension ── */
+function loadHls(candidates,candIdx,proxyIdx,gen){
+  if(streamGen!==gen)return;
 
-<!-- ====== TELEGRAM POPUP SCRIPT ====== -->
-<script>
-(function () {
-  const tgOverlay = document.getElementById('tgOverlay');
-
-  function closePopup() {
-    tgOverlay.classList.remove('show');
+  if(candIdx>=candidates.length){
+    /* all candidates exhausted */
+    showPlayerErr('Stream Unavailable','Could not load any stream URL. Please try again.');
+    return;
   }
 
-  // Show popup after 3 seconds
-  setTimeout(function () {
-    tgOverlay.classList.add('show');
-  }, 3000);
+  destroyPlayers();
 
-  // Join Now → open Telegram link, then close
-  document.getElementById('joinNow').onclick = function () {
-    window.open('https://t.me/sportlink10', '_blank');
-    closePopup();
+  var rawCandidate=candidates[candIdx];
+  var isDirect=isDirectCors(rawCandidate);
+  var url=(proxyIdx===-1||isDirect)?rawCandidate:toProxy(rawCandidate,proxyIdx);
+
+  /* Stale VOD segment extension (keeps live-like streams playing after CDN stops) */
+  var vodSafetyMs=8000, vodExtendOff=false, vod404n=0;
+
+  function extendStale(text,srcUrl){
+    if(vodExtendOff||!text||text.indexOf('#EXTINF:')===-1||text.indexOf('#EXT-X-ENDLIST')!==-1)return text;
+    var lines=text.split('\n'),entries=[],headerLines=[],inH=true,curDur='4.000',curPdt='';
+    for(var i=0;i<lines.length;i++){
+      var l=lines[i].trim();if(!l)continue;
+      if(l.indexOf('#EXTINF:')===0){inH=false;var dm=l.match(/#EXTINF:([0-9.]+)/);if(dm)curDur=dm[1];}
+      else if(l.indexOf('#EXT-X-PROGRAM-DATE-TIME:')===0){inH=false;curPdt=l.substring(25).trim();}
+      else if(l.charAt(0)==='#'){if(inH&&l.indexOf('#EXT-X-MEDIA-SEQUENCE:')!==0)headerLines.push(l);}
+      else{inH=false;entries.push({dur:curDur,pdt:curPdt,uri:l});curPdt='';}
+    }
+    if(!entries.length)return text;
+    var last=entries[entries.length-1];
+    if(!last.pdt)return text;
+    var lastMs=Date.parse(last.pdt);if(!lastMs||isNaN(lastMs))return text;
+    var seg=last.uri.match(/^(.*-)(\d+)(\.ts.*)$/i);if(!seg)return text;
+    var prefix=seg[1],lastSeq=parseInt(seg[2],10),suffix=seg[3];
+    var segDurMs=Math.max(1000,Math.round((parseFloat(last.dur)||4)*1000));
+    var elapsed=Math.floor((Date.now()-lastMs-vodSafetyMs)/segDurMs);
+    if(elapsed<=0||elapsed>10800)return text;
+    var window=75,seqM=text.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/),baseSeq=seqM?parseInt(seqM[1],10):0;
+    var startOff=Math.max(1,elapsed-(window-1)),totalV=entries.length+elapsed,newBase=baseSeq+Math.max(0,totalV-window);
+    var finals=[];
+    if(startOff===1){var keep=Math.max(0,entries.length-(window-elapsed));finals=entries.slice(keep);}
+    for(var k=startOff;k<=elapsed;k++){
+      finals.push({dur:last.dur,pdt:new Date(lastMs+k*segDurMs).toISOString(),uri:prefix+(lastSeq+k)+suffix});
+    }
+    var out=headerLines.slice();out.push('#EXT-X-MEDIA-SEQUENCE:'+newBase);
+    for(var j=0;j<finals.length;j++){out.push('#EXTINF:'+finals[j].dur+',');if(finals[j].pdt)out.push('#EXT-X-PROGRAM-DATE-TIME:'+finals[j].pdt);out.push(finals[j].uri);}
+    return out.join('\n')+'\n';
+  }
+
+  /* custom no-cache playlist loader */
+  function NoCacheLoader(){}
+  NoCacheLoader.prototype.destroy=function(){this._aborted=true;};
+  NoCacheLoader.prototype.abort=function(){this._aborted=true;};
+  NoCacheLoader.prototype.load=function(ctx,cfg,cb){
+    var self=this,t0=performance.now();
+    fetch(ctx.url,{cache:'no-store'}).then(function(r){
+      if(self._aborted)return;
+      if(!r.ok){cb.onError({code:r.status,text:'HTTP '+r.status},ctx,r,{});return;}
+      return r.text().then(function(d){
+        if(self._aborted)return;
+        var final=isDirect?extendStale(d,ctx.url):d;
+        var now=performance.now();
+        cb.onSuccess({url:ctx.url,data:final},{trequest:t0,tfirst:now,tload:now,loaded:final.length,total:final.length,retry:0,chunkCount:0,bwEstimate:0,aborted:false,loading:{start:t0,first:now,end:now},parsing:{start:0,end:0},buffering:{start:0,end:0}},ctx,r);
+      });
+    }).catch(function(e){if(!self._aborted)cb.onError({code:0,text:(e&&e.message)||'Network error'},ctx,null,{});});
   };
 
-  // Already Joined → just close
-  document.getElementById('joinedBtn').onclick = function () {
-    closePopup();
-  };
+  if(!window.Hls||!Hls.isSupported()){
+    /* Native HLS fallback (Safari) */
+    vid.src=url;
+    var loaded=false;
+    function onNativeMeta(){loaded=true;vid.removeEventListener('loadedmetadata',onNativeMeta);vid.removeEventListener('error',onNativeErr);finalizePlayback();}
+    function onNativeErr(){vid.removeEventListener('loadedmetadata',onNativeMeta);vid.removeEventListener('error',onNativeErr);loadHls(candidates,candIdx+1,0,gen);}
+    vid.addEventListener('loadedmetadata',onNativeMeta);
+    vid.addEventListener('error',onNativeErr);
+    try{vid.play();}catch(e){}
+    return;
+  }
 
-  // Click on dark backdrop → close
-  tgOverlay.addEventListener('click', function (e) {
-    if (e.target === tgOverlay) {
-      closePopup();
+  var networkRetries=0;
+  hlsInst=new Hls({
+    enableWorker:true,
+    lowLatencyMode:false,
+    liveSyncDurationCount:3,
+    liveMaxLatencyDurationCount:10,
+    maxBufferLength:30,
+    maxMaxBufferLength:60,
+    pLoader:NoCacheLoader,
+    xhrSetup:function(xhr){xhr.withCredentials=false;}
+  });
+
+  hlsInst.on(Hls.Events.MANIFEST_PARSED,function(){
+    if(streamGen!==gen)return;
+    networkRetries=0;
+    /* expose levels as quality options */
+    if(hlsInst.levels&&hlsInst.levels.length>1){
+      bq.style.display='';
+      /* build qStreams from HLS levels (seamless switching) */
+      hlsInst.levels.forEach(function(l){
+        var label=l.height?l.height+'p':'auto';
+        if(!qStreams[label])qStreams[label]=url; /* same URL, different level */
+      });
+      /* set initial level by currentQ */
+      if(currentQ&&currentQ!=='auto'){
+        var targetH=parseInt(currentQ);
+        var idx=hlsInst.levels.findIndex(function(l){return l.height===targetH;});
+        if(idx!==-1)hlsInst.currentLevel=idx;
+      }
+    }
+    renderQMenu();
+    finalizePlayback();
+  });
+
+  hlsInst.on(Hls.Events.FRAG_LOADED,function(){networkRetries=0;hidePLoad();});
+
+  hlsInst.on(Hls.Events.FRAG_LOAD_ERROR,function(ev,data){
+    if(data&&data.response&&data.response.code===404){
+      vod404n++;vodSafetyMs=Math.min(60000,vodSafetyMs+8000);
+      if(vod404n>=5)vodExtendOff=true;
     }
   });
 
-  // ESC key → close
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && tgOverlay.classList.contains('show')) {
-      closePopup();
+  var mediaRecovered=false;
+  hlsInst.on(Hls.Events.ERROR,function(ev,data){
+    if(streamGen!==gen)return;
+    if(!data.fatal)return;
+
+    if(data.type===Hls.ErrorTypes.NETWORK_ERROR){
+      /* try next proxy first */
+      var nextPx=proxyIdx+1;
+      if(!isDirect&&nextPx<PROXIES.length){
+        var alt=toProxy(rawCandidate,nextPx);
+        hlsInst.loadSource(alt);hlsInst.startLoad();
+        proxyIdx=nextPx;return;
+      }
+      /* network retry once */
+      if(networkRetries<1){networkRetries++;try{hlsInst.startLoad();}catch(e){}return;}
+      /* move to next candidate */
+      loadHls(candidates,candIdx+1,0,gen);
+
+    }else if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&!mediaRecovered){
+      mediaRecovered=true;
+      try{hlsInst.recoverMediaError();}catch(e){loadHls(candidates,candIdx+1,0,gen);}
+    }else{
+      loadHls(candidates,candIdx+1,0,gen);
     }
   });
+
+  hlsInst.loadSource(url);
+  hlsInst.attachMedia(vid);
+}
+
+/* ── Shaka / DRM loader ── */
+function loadShaka(url,gen){
+  if(streamGen!==gen)return;
+  if(!window.shaka||!shaka.Player){showPlayerErr('DRM Error','Shaka player not available.');return;}
+  try{shaka.polyfill.installAll();}catch(e){}
+  if(!shaka.Player.isBrowserSupported()){showPlayerErr('DRM Error','Browser does not support DASH DRM.');return;}
+
+  shakaPlayer=new shaka.Player();
+  shakaPlayer.attach(vid).then(function(){
+    if(streamGen!==gen)return;
+    shakaPlayer.configure({streaming:{bufferingGoal:30,rebufferingGoal:6,retryParameters:{maxAttempts:5,baseDelay:200,backoffFactor:1.5}},abr:{enabled:true}});
+    var net=shakaPlayer.getNetworkingEngine();
+    if(net)net.registerRequestFilter(function(type,req){req.headers=req.headers||{};req.headers.Accept=req.headers.Accept||'*/*';});
+    return shakaPlayer.load(toProxy(url,0));
+  }).then(function(){
+    if(streamGen!==gen)return;
+    finalizePlayback();
+  }).catch(function(e){
+    if(streamGen!==gen)return;
+    showPlayerErr('DRM Playback Error','Could not load DASH stream: '+(e&&e.message||e));
+  });
+
+  shakaPlayer.addEventListener('error',function(ev){
+    if(streamGen!==gen||!ev.detail||ev.detail.severity!==shaka.util.Error.Severity.CRITICAL)return;
+    showPlayerErr('DRM Error','Playback interrupted. '+(ev.detail.message||''));
+  });
+}
+
+/* ─── Match data helpers ─── */
+function resolveMatch(data){
+  var list=Array.isArray(data)?data:(Array.isArray(data.matches)?data.matches:[]);
+  if(!list.length)throw new Error('No matches in feed');
+  for(var i=0;i<list.length;i++)if(String(list[i].match_id)===String(matchId))return list[i];
+  throw new Error('Match "'+matchId+'" not found');
+}
+function pickLanguageKey(m){
+  var as=m.auto_streams||{},keys=Object.keys(as);if(!keys.length)return null;
+  var want=LANG_MAP[langCode]||m.language||keys[0];
+  for(var i=0;i<keys.length;i++)if(keys[i]===want)return keys[i];
+  for(var j=0;j<keys.length;j++)if(String(keys[j]).toUpperCase()===String(want).toUpperCase())return keys[j];
+  return keys[0];
+}
+function pickAutoQuality(streams){
+  var avail=Q_ORDER.filter(function(q){return streams[q];});if(!avail.length)return null;
+  var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  var down=conn&&typeof conn.downlink==='number'?conn.downlink:null;
+  if(down){var pref;if(down>=10)pref='1080p';else if(down>=6)pref='720p';else if(down>=3)pref='540p';else if(down>=1.5)pref='480p';else if(down>=0.7)pref='360p';else pref='240p';var start=Q_ORDER.indexOf(pref);if(start<0)start=Q_ORDER.length-1;for(var i=start;i<Q_ORDER.length;i++)if(Q_ORDER[i]&&streams[Q_ORDER[i]])return Q_ORDER[i];}
+  for(var j=0;j<Q_ORDER.length;j++)if(streams[Q_ORDER[j]])return Q_ORDER[j];
+  return avail[0];
+}
+
+/* ─── BOOT: Player mode ─── */
+function bootPlayer(){
+  showPLoad();
+  playerEl.classList.add('active');
+  hideLoader();
+
+  fetchJSON(LIVE_JSON_URL).then(function(data){
+    var m;try{m=resolveMatch(data);}catch(e){showPlayerErr('Stream Unavailable',e.message);return;}
+    document.title='SPORTLINK · '+(m.title||'Live');
+
+    var streams_obj=m.streams||{};
+    var fb=[streams_obj.primary,streams_obj.fancode_cdn,streams_obj.fancode_lk_cdn,streams_obj.fancode_bd_cdn,streams_obj.fancode_np_cdn].filter(isValidUrl).map(cleanUrl);
+
+    if(si===0){
+      var as=m.auto_streams||{},keys=Object.keys(as);
+      if(!keys.length){showPlayerErr('Stream Unavailable','No live stream — match not started yet.');return;}
+      var lang=pickLanguageKey(m);if(!lang){showPlayerErr('Stream Unavailable','No language stream available.');return;}
+      var al=as[lang]||as[keys[0]];
+      if(!al||!al.streams||!Object.keys(al.streams).length){showPlayerErr('Stream Unavailable','Stream URLs empty.');return;}
+
+      qStreams=al.streams;
+      var pxUrl=al.sonu_px||null;
+      var autoQ=pickAutoQuality(qStreams);
+      if(!autoQ){showPlayerErr('No Stream','All quality URLs empty.');return;}
+
+      currentQ=autoQ;qlbl.textContent=currentQ;
+      bq.style.display='';
+      loadStream(qStreams[currentQ],fb,pxUrl);
+    }else{
+      var su=si===1?streams_obj.fancode_lk_cdn:si===2?streams_obj.fancode_np_cdn:si===3?streams_obj.fancode_bd_cdn:null;
+      if(!su){showPlayerErr('Stream Unavailable','Regional stream (s='+si+') not available.');return;}
+      bq.style.display='none';
+      loadStream(cleanUrl(su),fb,null);
+    }
+  }).catch(function(e){showPlayerErr('Could not Load Data',e.message);});
+}
+
+/* ─── BOOT: Listing mode ─── */
+var LANG_CODE_MAP2=LANG_CODE_MAP;
+function parseMatchTime(str){if(!str)return null;var d=new Date(str);return isNaN(d.getTime())?null:d;}
+function formatTime(date,live){if(!date)return live?'Live Now':'Time TBA';var h=date.getHours(),mm=String(date.getMinutes()).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+mm+' '+ap;}
+var allMatches=[],currentCategory='All';
+var gridEl=document.getElementById('grid');
+var filtersEl=document.getElementById('filters');
+var searchInput=document.getElementById('searchInput');
+
+function buildMatchList(data){
+  var list=Array.isArray(data)?data:(Array.isArray(data.matches)?data.matches:[]);
+  return list.map(function(m){
+    var status=String(m.status||'').toUpperCase();
+    var live=status==='LIVE';
+    return{id:String(m.match_id||''),title:m.title||'Match',tournament:m.tournament||'',category:m.category||'',image:m.image||'',status:live?'LIVE':(status==='COMPLETED'?'COMPLETED':'UPCOMING'),isLive:live,time:parseMatchTime(m.startTime),langCode:LANG_CODE_MAP2[String(m.language||'').toUpperCase()]||null,autoStreams:m.auto_streams||{}};
+  }).sort(function(a,b){if(a.isLive!==b.isLive)return a.isLive?-1:1;var at=a.time?+a.time:Infinity,bt=b.time?+b.time:Infinity;return at-bt;});
+}
+function renderFilters(matches){
+  var seen={},cats=['All'];
+  matches.forEach(function(m){if(m.category)seen[m.category]=true;});
+  Object.keys(seen).sort().forEach(function(c){cats.push(c);});
+  filtersEl.innerHTML='';
+  cats.forEach(function(cat){
+    var p=document.createElement('button');p.className='filter-pill'+(cat===currentCategory?' active':'');p.textContent=cat;
+    p.onclick=function(){currentCategory=cat;filtersEl.querySelectorAll('.filter-pill').forEach(function(el){el.classList.toggle('active',el.textContent===cat);});renderGrid();};
+    filtersEl.appendChild(p);
+  });
+}
+function filterByQuery(matches){var q=searchInput.value.trim().toLowerCase();if(!q)return matches;return matches.filter(function(m){return m.title.toLowerCase().includes(q)||m.tournament.toLowerCase().includes(q);});}
+function renderGrid(){
+  var filtered=currentCategory==='All'?allMatches:allMatches.filter(function(m){return m.category===currentCategory;});
+  filtered=filterByQuery(filtered);gridEl.innerHTML='';
+  if(!filtered.length){gridEl.innerHTML='<div id="emptyState"><p>No matches found.</p></div>';return;}
+  filtered.forEach(function(m){
+    var card=document.createElement('div');
+    card.className='card'+(m.isLive||m.status==='UPCOMING'?'':' disabled');
+    var statusBadge=m.status==='LIVE'?'<span class="badge-live">LIVE</span>':(m.status==='COMPLETED'?'<span class="badge-completed">ENDED</span>':'<span class="badge-upcoming">UPCOMING</span>');
+    var catBadge=m.category?'<span class="badge-cat">'+esc(m.category)+'</span>':'';
+    var init=getInitials(m.title);
+    var thumb=m.image&&m.image.trim()?'<img src="'+esc(m.image)+'" alt="'+esc(m.title)+'" loading="lazy" onerror="this.onerror=null;this.outerHTML=\'<div class=&quot;placeholder&quot;>'+init+'</div>\'">':'<div class="placeholder">'+init+'</div>';
+    var timeLabel=formatTime(m.time,m.isLive);
+    var btnLabel=m.isLive?'<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Watch Live':(m.status==='COMPLETED'?'Ended':'Not Started');
+    card.innerHTML='<div class="thumb">'+thumb+statusBadge+catBadge+'</div><div class="card-body">'+(m.tournament?'<div class="card-event">'+esc(m.tournament)+'</div>':'')+'<div class="card-title">'+esc(m.title)+'</div><div class="card-time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'+esc(timeLabel)+'</div><button class="watch-btn"'+(m.isLive?'':' disabled')+'>'+btnLabel+'</button></div>';
+    if(m.isLive){
+      card.querySelector('.watch-btn').addEventListener('click',function(e){
+        e.stopPropagation();
+        var autoKeys=Object.keys(m.autoStreams||{});
+        var targetLang=null;
+        for(var i=0;i<autoKeys.length;i++){if(LANG_CODE_MAP2[autoKeys[i].toUpperCase()]===m.langCode){targetLang=autoKeys[i];break;}}
+        if(!targetLang)targetLang=autoKeys[0]||null;
+        var langStr=targetLang?(LANG_CODE_MAP2[targetLang.toUpperCase()]||'eng'):(m.langCode||'eng');
+        location.href=location.pathname+'?id='+encodeURIComponent(m.id+'_'+langStr)+'&s=0';
+      });
+    }
+    gridEl.appendChild(card);
+  });
+}
+searchInput.addEventListener('input',renderGrid);
+
+function bootListing(){
+  Promise.all([fetchJSON(LIVE_JSON_URL),fetchJSON(UPCOMING_JSON_URL)]).then(function(results){
+    var liveData=results[0],upcomingData=results[1];
+    var liveMat=Array.isArray(liveData)?liveData:(liveData.matches||[]);
+    var upMat=Array.isArray(upcomingData)?upcomingData:(upcomingData.matches||[]);
+    var nonLive=upMat.filter(function(m){return String(m.status||'').toUpperCase()!=='LIVE';});
+    allMatches=buildMatchList(liveMat.concat(nonLive));
+    hideLoader();listing.style.display='block';renderFilters(allMatches);renderGrid();
+  }).catch(function(e){
+    hideLoader();listing.style.display='block';
+    gridEl.innerHTML='<div id="errorState"><p>Could not load matches.<br><small style="opacity:.6;font-size:.75rem;font-weight:500;letter-spacing:.5px;text-transform:none;">'+esc(e.message)+'</small></p></div>';
+  });
+}
+
+/* ─── Error overlay buttons ─── */
+document.getElementById('ecBack').addEventListener('click',function(){location.href=location.pathname;});
+document.getElementById('ecRetry').addEventListener('click',function(){
+  if(lastLoadArgs)loadStream.apply(null,lastLoadArgs);
+  else bootPlayer();
+});
+
+/* ─── Bootstrap ─── */
+if(inPlayerMode){bootPlayer();}else{bootListing();}
+
+/* ─── Telegram popup ─── */
+(function(){
+  var tgOverlay=document.getElementById('tgOverlay');
+  function closePopup(){tgOverlay.classList.remove('show');}
+  if(inPlayerMode){setTimeout(function(){tgOverlay.classList.add('show');},1500);}
+  else{var key='tgPopupSeenListing',seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}if(!seen)setTimeout(function(){tgOverlay.classList.add('show');},3000);}
+  function markSeen(){if(!inPlayerMode)try{sessionStorage.setItem('tgPopupSeenListing','1');}catch(e){}}
+  document.getElementById('joinNow').onclick=function(){markSeen();window.open('https://t.me/sportlink10','_blank');closePopup();};
+  document.getElementById('joinedBtn').onclick=function(){markSeen();closePopup();};
+  tgOverlay.addEventListener('click',function(e){if(e.target===tgOverlay)closePopup();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tgOverlay.classList.contains('show'))closePopup();});
+})();
+
 })();
 </script>
-
-   
 <script src="https://pl31358401.profitableratecpmnetwork.com/a3/81/41/a38141b4ff99f6ef8dbf9dc5f76bd86b.js"></script>
-
 </body>
 </html>
