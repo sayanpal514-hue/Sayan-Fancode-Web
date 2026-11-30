@@ -236,9 +236,9 @@ body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Gro
 </head>
 <body>
 
-<a id="tgBadge" href="https://t.me/sportlink10" target="_blank" rel="noopener noreferrer" title="Sportlink on Telegram">
+<a id="tgBadge" href="https://t.me/+r3kKFes-jaw4NGFl" target="_blank" rel="noopener noreferrer" title="Join Telegram">
   <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-  <span>Sportlink</span>
+  <span>Join Telegram</span>
 </a>
 
 <div id="loader">
@@ -289,9 +289,9 @@ body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Gro
     </div>
   </div>
   <div id="socialBadges">
-    <a href="https://t.me/sportlink10" target="_blank" rel="noopener noreferrer">
+    <a href="https://t.me/+r3kKFes-jaw4NGFl" target="_blank" rel="noopener noreferrer">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
-      <span>Sportlink</span>
+      <span>Join Telegram</span>
     </a>
   </div>
   <div id="ctrls">
@@ -339,7 +339,7 @@ body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Gro
     <div id="tgIcon">
       <svg viewBox="0 0 24 24"><path d="M23.05 2.1L19.6 21.3c-.26 1.15-.94 1.43-1.9.9l-5.26-3.88-2.54 2.45c-.28.28-.52.52-1.06.52l.38-5.4L19.9 5.8c.46-.4-.1-.63-.72-.23L7.5 13.03l-5.24-1.64c-1.14-.36-1.16-1.14.24-1.68L21.6.9c.95-.36 1.78.23 1.45 1.2z"/></svg>
     </div>
-    <h2>Join Sportlink</h2>
+    <h2>Join Telegram</h2>
     <p>Get match links &amp; live updates delivered straight to your phone.</p>
     <div class="tgBtns">
       <button class="tgBtn" id="joinedBtn">Already Joined</button>
@@ -357,7 +357,7 @@ body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Gro
 'use strict';
 
 /* ─── Config ─── */
-var LIVE_JSON_URL     = 'https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json';
+var LIVE_JSON_URL     = 'https://sportlink-fancode10.pages.dev/fan.json';
 var UPCOMING_JSON_URL = 'https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json';
 var LANG_MAP  = {eng:'ENGLISH',hin:'HINDI',tam:'TAMIL',tel:'TELUGU',ben:'BENGALI',mar:'MARATHI'};
 var LANG_CODE_MAP = {ENGLISH:'eng',HINDI:'hin',TAMIL:'tam',TELUGU:'tel',BENGALI:'ben',BANGLADESH:'ben',BANGLA:'ben',MARATHI:'mar'};
@@ -702,13 +702,6 @@ function finalizePlayback(){
  * url        : primary URL (may be direct or proxied)
  * fallbacks  : array of additional URLs to try
  * pxUrl      : optional dedicated px URL
- *
- * Strategy (matches player.html):
- *   1. Try HLS.js with direct URL first if isDirectCors, else with proxy
- *   2. On network fatal → try next proxy, then fallback URLs
- *   3. On media fatal  → recoverMediaError
- *   4. For DRM (.mpd)  → Shaka with ClearKey
- *   5. Stale VOD playlist extension (keeps segment sequence going)
  */
 function loadStream(url, fallbackUrls, pxUrl){
   var myGen=++streamGen;
@@ -954,11 +947,27 @@ function bootPlayer(){
     document.title='SPORTLINK · '+(m.title||'Live');
 
     var streams_obj=m.streams||{};
-    var fb=[streams_obj.primary,streams_obj.fancode_cdn,streams_obj.fancode_lk_cdn,streams_obj.fancode_bd_cdn,streams_obj.fancode_np_cdn].filter(isValidUrl).map(cleanUrl);
+    var fb=[streams_obj.primary,streams_obj.fancode_cdn,streams_obj.fancode_lk_cdn,streams_obj.fancode_bd_cdn,streams_obj.fancode_np_cdn]
+             .filter(isValidUrl).map(cleanUrl);
 
     if(si===0){
       var as=m.auto_streams||{},keys=Object.keys(as);
-      if(!keys.length){showPlayerErr('Stream Unavailable','No live stream — match not started yet.');return;}
+
+      /* ── FALLBACK: no multi-quality bundle → use streams.primary ── */
+      if(!keys.length){
+        var direct=cleanUrl(streams_obj.primary)||fb[0]||'';
+        if(!isValidUrl(direct)){
+          showPlayerErr('Stream Unavailable','No live stream — match not started yet.');
+          return;
+        }
+        qStreams={};                       // no manual quality list
+        currentQ='auto';
+        bq.style.display='none';           // single source → hide quality pill
+        qlbl.textContent='AUTO';
+        loadStream(direct, fb, null);      // HLS.js will still expose master-playlist levels
+        return;
+      }
+
       var lang=pickLanguageKey(m);if(!lang){showPlayerErr('Stream Unavailable','No language stream available.');return;}
       var al=as[lang]||as[keys[0]];
       if(!al||!al.streams||!Object.keys(al.streams).length){showPlayerErr('Stream Unavailable','Stream URLs empty.');return;}
@@ -971,9 +980,16 @@ function bootPlayer(){
       currentQ=autoQ;qlbl.textContent=currentQ;
       bq.style.display='';
       loadStream(qStreams[currentQ],fb,pxUrl);
+
     }else{
       var su=si===1?streams_obj.fancode_lk_cdn:si===2?streams_obj.fancode_np_cdn:si===3?streams_obj.fancode_bd_cdn:null;
-      if(!su){showPlayerErr('Stream Unavailable','Regional stream (s='+si+') not available.');return;}
+
+      /* ── FALLBACK: regional stream missing → try primary ── */
+      if(!isValidUrl(su)&&isValidUrl(streams_obj.primary)){
+        su=streams_obj.primary;
+      }
+      if(!isValidUrl(su)){showPlayerErr('Stream Unavailable','Regional stream (s='+si+') not available.');return;}
+
       bq.style.display='none';
       loadStream(cleanUrl(su),fb,null);
     }
@@ -1018,6 +1034,9 @@ function renderGrid(){
     card.className='card'+(m.isLive||m.status==='UPCOMING'?'':' disabled');
     var statusBadge=m.status==='LIVE'?'<span class="badge-live">LIVE</span>':(m.status==='COMPLETED'?'<span class="badge-completed">ENDED</span>':'<span class="badge-upcoming">UPCOMING</span>');
     var catBadge=m.category?'<span class="badge-cat">'+esc(m.category)+'</span>':'';
+    if(m.isLive && !Object.keys(m.autoStreams||{}).length){
+      catBadge = '<span class="badge-cat" style="right:auto;left:12px;top:auto;bottom:12px">SINGLE FEED</span>' + catBadge;
+    }
     var init=getInitials(m.title);
     var thumb=m.image&&m.image.trim()?'<img src="'+esc(m.image)+'" alt="'+esc(m.title)+'" loading="lazy" onerror="this.onerror=null;this.outerHTML=\'<div class=&quot;placeholder&quot;>'+init+'</div>\'">':'<div class="placeholder">'+init+'</div>';
     var timeLabel=formatTime(m.time,m.isLive);
@@ -1070,7 +1089,7 @@ if(inPlayerMode){bootPlayer();}else{bootListing();}
   if(inPlayerMode){setTimeout(function(){tgOverlay.classList.add('show');},1500);}
   else{var key='tgPopupSeenListing',seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}if(!seen)setTimeout(function(){tgOverlay.classList.add('show');},3000);}
   function markSeen(){if(!inPlayerMode)try{sessionStorage.setItem('tgPopupSeenListing','1');}catch(e){}}
-  document.getElementById('joinNow').onclick=function(){markSeen();window.open('https://t.me/sportlink10','_blank');closePopup();};
+  document.getElementById('joinNow').onclick=function(){markSeen();window.open('https://t.me/+r3kKFes-jaw4NGFl','_blank');closePopup();};
   document.getElementById('joinedBtn').onclick=function(){markSeen();closePopup();};
   tgOverlay.addEventListener('click',function(e){if(e.target===tgOverlay)closePopup();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tgOverlay.classList.contains('show'))closePopup();});
