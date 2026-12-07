@@ -5,7 +5,7 @@
 
 [Fancode Web ](https://sportlink-fancode10.pages.dev/)
 
-[Fancode Web IOS ](https://sportlink-fancode10.pages.dev/ios6)
+[Fancode Web IOS ](https://sportlink-fancode10.pages.dev/ios)
 ### by **Sayan Pal**
 
 ## 📞 Support
